@@ -1,0 +1,27 @@
+import React from "react";
+
+interface HeaderProps {
+  zoom: (scale: number) => void;
+  reset: () => void;
+}
+
+const Header: React.FC<HeaderProps> = ({ zoom, reset }) => {
+  return (
+    <header className="header">
+      <h1>graFMECA</h1>
+      <div className="toolbar">
+        <button className="btn" onClick={() => zoom(1.1)}>
+          ＋
+        </button>
+        <button className="btn" onClick={() => zoom(0.9)}>
+          －
+        </button>
+        <button className="btn" onClick={reset}>
+          Reset
+        </button>
+      </div>
+    </header>
+  );
+};
+
+export default Header;
